@@ -3,7 +3,7 @@ name: relintio-setup
 description: Install, configure, and verify Relintio application protection in a codebase. Use when a project needs the Relintio agent added, when middleware ordering or registration point matters, when wiring UP_LICENSE_KEY and UP_API_URL, when a deployment must be verified against the control plane, or when a Relintio install exists but was never confirmed working. Covers Node.js, React, Vue, Svelte, Angular, Expo, Python, PHP, Laravel, WordPress, Shopify, Go, Ruby, Rust, Java, C#/.NET, Zig, Express, Nuxt, Vercel, Supabase and Firebase.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   protocol: agent-contract-v1
   documentation: https://relintio.com/docs
 ---
@@ -23,19 +23,23 @@ Your job is to install that agent correctly, register it early enough to matter,
 5. **Use `https://api.relintio.com/v1`.** The legacy base `https://relintio.com/api` exists only for installations that already use it. New code uses the canonical base.
 6. **Exclude machine traffic explicitly.** Health checks, inbound webhooks, and server-to-server API calls score as bots by default, because they *are* machines. Scope them out with narrow path rules — never by lowering protection globally.
 7. **Observe before you enforce.** Turn the agent on, watch a day of real traffic in the dashboard, confirm the decisions match what you expected, and only then raise enforcement. Going straight to blocking on day one is how legitimate users get locked out.
-8. **Do not invent package names, versions, imports, or repository URLs.** If you cannot confirm one from the manifest, the registry, or the reference file for that runtime, stop and ask.
+8. **Do not invent package names, versions, imports, or repository URLs.** Confirm one from the manifest, the registry, the reference file for that runtime, or `npx relintio@latest init --dry-run`, which prints the exact package for the runtime it detects. If none of those can confirm it, stop and ask.
 
 ## The fastest path
 
-If the project can run Node 18+, the CLI does all of this:
+Try this first. Node 18+ is needed on the machine running the command, not in the project.
 
 ```bash
-npx relintio@latest init
+UP_LICENSE_KEY=UP_LIVE_… npx relintio@latest init --domain example.com
 ```
 
-It detects the runtime, installs the right SDK with the project's own package manager, writes `UP_LICENSE_KEY` and `UP_API_URL`, adds `.env` to `.gitignore`, registers the Express middleware when it can do so safely, and verifies the license against the control plane. `--dry-run` prints the plan without touching anything.
+It detects the runtime, installs the SDK with the project's own package manager, writes `UP_LICENSE_KEY` and `UP_API_URL`, adds `.env` to `.gitignore`, registers the Express middleware when it can do so safely, and verifies the licence against the control plane. `--dry-run` prints the plan without touching anything.
 
-Do the rest of this skill by hand when the CLI cannot run, when it declines to edit an entry file, or when the project is one of the runtimes it can only print a snippet for.
+Pass the key in the environment as shown, not with `--license-key`. An argument is recorded in shell history and in the transcript of whatever ran it, and rule 2 already forbids putting the key in a prompt. If the key is not in the environment or in `.env`, ask the user to export it or to run the command themselves.
+
+It installs unattended for Node.js, React, Python, PHP, Go, Ruby, Rust, Java, .NET and Zig. For Express, Nuxt, Vue, Svelte, Angular, Expo, Vercel, Supabase and Firebase it prints the correct package name and installs nothing; WordPress needs the plugin zip from the dashboard first, and Shopify installs from the dashboard only. Running it on those is still useful, because the name it prints is the one rule 8 says not to guess.
+
+Fall back to the licence-bound package from Dashboard → Deployment, and to the rest of this skill, when there is no Node on the machine, when the CLI declines to edit an entry file, or when it only printed a snippet. See `relintio-cli` for the full command surface.
 
 ## Step 1 — Detect the runtime
 
@@ -77,7 +81,7 @@ Optional, and worth reaching for only when there is a reason:
 | `UP_ONLY_PATHS` | — | Protect a subset only. Exact (`/checkout`) or prefix (`/product/*`). |
 | `UP_EXCEPT_PATHS` | — | Exclude health checks, webhooks, and machine endpoints. This is the one you will actually need. |
 | `UP_ONLY_REGEX` | — | A JS-style regex source when path lists get unwieldy. |
-| `UP_ALLOW_SAMPLE_RATE` | `0.01` | Telemetry sampling for ALLOW decisions. Raise it while tuning, lower it after. |
+| `UP_ALLOW_SAMPLE_RATE` | fixed | Deprecated and no longer read. ALLOW telemetry is sampled at a fixed rate that must match the platform's. |
 | `UP_AGENT_DISABLE` | — | Kill switch. Set it to disable the agent without redeploying. |
 
 Then confirm the env file is ignored:
@@ -130,7 +134,7 @@ Rule synchronization targets a jittered 8–12 second interval. The health heart
 
 Leave the agent in its default posture and watch real traffic for a day. Then, in the dashboard, look for:
 
-- legitimate traffic that scored above `40`, which means a threshold needs raising or a path needs excluding;
+- legitimate traffic scoring above the ALLOW band, which means a threshold needs raising or a path needs excluding;
 - health checks and webhooks appearing in the event stream at all, which means Step 2's exclusions are missing;
 - crawlers being scored as spoofed, which means SEO Safety needs attention.
 

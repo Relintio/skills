@@ -17,7 +17,7 @@ Package: `Relintio.Agent` · .NET 8+ · [quickstart](https://relintio.com/docs/q
 dotnet add package Relintio.Agent
 ```
 
-## Register — ASP.NET Core
+## Register with ASP.NET Core
 
 `Program.cs`, before `UseRouting` and before authentication:
 
@@ -46,11 +46,11 @@ app.UseRelintio(options =>
 
 ## Gotchas
 
-**Middleware order in ASP.NET Core is the order you write it.** `UseRelintio()` after `UseRouting()` still runs — but after endpoint selection, which is later than you want.
+**Middleware order in ASP.NET Core is the order you write it.** `UseRelintio()` after `UseRouting()` still runs, but only after endpoint selection, which is later than you want.
 
 **`UseExceptionHandler` and `UseHsts` can go above it.** Anything that touches the request body or the user should go below.
 
-**User Secrets in development, environment variables in production.** Never `appsettings.json` — it ships.
+**User Secrets in development, environment variables in production.** Never `appsettings.json`. It ships.
 
 **Minimal APIs work the same way.** `app.UseRelintio()` before the first `app.MapGet`.
 
@@ -62,6 +62,6 @@ app.UseRelintio(options =>
 npx relintio@latest verify --domain example.com
 ```
 
-`200` with a policy body means the license resolved and the deployment is bound. A `200` carrying `status: "expired"` is a failure wearing a success code — check the body, not just the status. Then open one safe public route so the agent checks in, and confirm the runtime and policy revision the dashboard reports match what you just installed.
+`200` with a policy body means the license resolved and the deployment is bound. A `200` carrying `status: "expired"` is a failure wearing a success code. Check the body, not just the status. Then open one safe public route so the agent checks in, and confirm the runtime and policy revision the dashboard reports match what you just installed.
 
 Full response table and the rest of the workflow: `relintio-setup`. Score bands and exclusions: `relintio-policy`. When something is wrong: `relintio-debug`.

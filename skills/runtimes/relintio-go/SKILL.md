@@ -17,7 +17,7 @@ Module: `github.com/Relintio/relintio-golang-agent` · Go 1.22+ · [quickstart](
 go get github.com/Relintio/relintio-golang-agent
 ```
 
-## Register — Gin
+## Register with Gin
 
 ```go
 import relintio "github.com/Relintio/relintio-golang-agent"
@@ -32,7 +32,7 @@ r.Use(relintio.GinMiddleware(relintio.Config{
 // routes below
 ```
 
-## Register — net/http
+## Register with net/http
 
 Wrap the outermost handler, so the agent sees the request before the mux routes it.
 
@@ -45,7 +45,7 @@ protected := relintio.Middleware(relintio.ConfigFromEnv())(mux)
 log.Fatal(http.ListenAndServe(":8080", protected))
 ```
 
-Chi, Echo, and Fiber all accept a `net/http` middleware at the top of the chain — the same wrapper works.
+Chi, Echo, and Fiber all accept a `net/http` middleware at the top of the chain, so the same wrapper works.
 
 ## Gotchas
 
@@ -55,7 +55,7 @@ Chi, Echo, and Fiber all accept a `net/http` middleware at the top of the chain 
 
 **`ConfigFromEnv()` reads `UP_LICENSE_KEY` and `UP_API_URL`.** If either is empty the agent stays inert. Check the return value at boot rather than discovering it in production.
 
-**Typed rules, not encrypted.** Go receives the compact rule envelope described in the `relintio-api` skill. Reject a malformed response and keep the last valid cache — the SDK already does this; do not override it.
+**Typed rules, not encrypted.** Go receives the compact rule envelope described in the `relintio-api` skill. Reject a malformed response and keep the last valid cache. The SDK already does this; do not override it.
 
 **Check for an existing install:** `grep -n relintio go.mod`.
 
@@ -65,6 +65,6 @@ Chi, Echo, and Fiber all accept a `net/http` middleware at the top of the chain 
 npx relintio@latest verify --domain example.com
 ```
 
-`200` with a policy body means the license resolved and the deployment is bound. A `200` carrying `status: "expired"` is a failure wearing a success code — check the body, not just the status. Then open one safe public route so the agent checks in, and confirm the runtime and policy revision the dashboard reports match what you just installed.
+`200` with a policy body means the license resolved and the deployment is bound. A `200` carrying `status: "expired"` is a failure wearing a success code. Check the body, not just the status. Then open one safe public route so the agent checks in, and confirm the runtime and policy revision the dashboard reports match what you just installed.
 
 Full response table and the rest of the workflow: `relintio-setup`. Score bands and exclusions: `relintio-policy`. When something is wrong: `relintio-debug`.

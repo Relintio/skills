@@ -53,13 +53,13 @@ The agent refuses to start on anything that does not begin `pk_`, logs an error,
 
 **State is a signal**, so templates update without a subscription. Read it from `RelintioService`.
 
-**Angular sanitises an iframe `src` bound with `[src]`.** Bind through `DomSanitizer.bypassSecurityTrustResourceUrl` if your build strips it — the URL comes from the platform, and the agent has already refused anything that is not `http` or `https`.
+**Angular sanitises an iframe `src` bound with `[src]`.** Bind through `DomSanitizer.bypassSecurityTrustResourceUrl` if your build strips it. The URL comes from the platform, and the agent has already refused anything that is not `http` or `https`.
 
 **Check for an existing install:** `grep -n '@relintio/angular-agent' package.json`.
 
 ## Fails open, everywhere
 
-An unreachable control plane, a rules fetch that times out, a fault inside the agent — every path releases the request. A security agent that stops a page because it could not do its job has turned our outage into the customer's, which is a worse failure than the one it was guarding against.
+Every path releases the request: an unreachable control plane, a rules fetch that times out, a fault inside the agent. A security agent that stops a page because it could not do its job has turned our outage into the customer's, which is a worse failure than the one it was guarding against.
 
 Never gate rendering, routing or a response on the agent. If it cannot initialise, the application must still work.
 
@@ -69,6 +69,6 @@ Never gate rendering, routing or a response on the agent. If it cannot initialis
 npx relintio@latest verify --domain example.com
 ```
 
-`200` with a policy body means the licence resolved and the deployment is bound. A `200` carrying `status: "expired"` is a failure wearing a success code — read the body, not the status. Then exercise one protected route so the agent checks in, and confirm the runtime and policy revision the dashboard reports match what you just installed.
+`200` with a policy body means the licence resolved and the deployment is bound. A `200` carrying `status: "expired"` is a failure wearing a success code. Read the body, not the status. Then exercise one protected route so the agent checks in, and confirm the runtime and policy revision the dashboard reports match what you just installed.
 
 Full response table and the rest of the workflow: `relintio-setup`. Score bands and exclusions: `relintio-policy`. When something is wrong: `relintio-debug`.

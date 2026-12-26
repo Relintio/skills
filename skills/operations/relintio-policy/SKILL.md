@@ -1,6 +1,6 @@
 ---
 name: relintio-policy
-description: Tune Relintio protection policy — risk score thresholds, response tiers, rate limits, path scoping, SEO safety, and the observe-then-enforce rollout. Use when legitimate traffic is being blocked or challenged, when bots are getting through, when choosing a starting preset, when excluding health checks or webhooks, or when deciding how aggressive to make enforcement.
+description: Tune Relintio protection policy: risk score thresholds, response tiers, rate limits, path scoping, SEO safety, and the observe-then-enforce rollout. Use when legitimate traffic is being blocked or challenged, when bots are getting through, when choosing a starting preset, when excluding health checks or webhooks, or when deciding how aggressive to make enforcement.
 license: MIT
 metadata:
   version: "1.0.0"
@@ -9,46 +9,46 @@ metadata:
 
 # Tune Relintio policy
 
-Policy is not a switch. Every request gets an additive risk score, the score falls into a band, and the band picks a response. Tuning means moving the score of a class of traffic, or moving where the bands sit — not turning protection off for whoever complained loudest.
+Policy is not a switch. Every request gets an additive risk score, the score falls into a band, and the band picks a response. Tuning means moving the score of a class of traffic, or moving where the bands sit, not turning protection off for whoever complained loudest.
 
 ## How a decision is made
 
 Signals add up. Each is cheap, individually weak, and meaningful in combination.
 
-| Signal | Weight | What it means |
-| --- | --- | --- |
-| Empty User-Agent | +50 | No UA header at all |
-| Short User-Agent | +25 | Under 20 characters |
-| No Accept-Language | +20 | Browsers send one; scripts usually do not |
-| Generic Accept | +15 | Wildcard `*/*` only |
-| `Connection: close` | +10 | Non-persistent, typical of one-shot tooling |
-| POST without Referer | +15 | Form submission with no origin |
-| Rate burst | +35 | Token bucket exhausted |
+| Signal | What it means |
+| --- | --- |
+| Empty User-Agent | No UA header at all |
+| Short User-Agent | Implausibly short for a real browser |
+| No Accept-Language | Browsers send one; scripts usually do not |
+| Generic Accept | Unspecific wildcard only |
+| `Connection: close` | Non-persistent, typical of one-shot tooling |
+| POST without Referer | Form submission with no origin |
+| Rate burst | Token bucket exhausted |
 
 The total lands in a band:
 
-| Tier | Score | Response |
-| --- | --- | --- |
-| **ALLOW** | 0–39 | Proceeds normally |
-| **SLOW** | 40–59 | Two-second delay — exhausts scanners, invisible to humans |
-| **CHALLENGE** | 60–74 | Browser verification |
-| **DECOY** | 75–84 | A fake maintenance page |
-| **BLOCK** | 85–100 | Hard block with the configured response |
+| Tier | Response |
+| --- | --- |
+| **ALLOW** | Proceeds normally |
+| **SLOW** | A short delay: exhausts scanners, invisible to humans |
+| **CHALLENGE** | Browser verification |
+| **DECOY** | A fake maintenance page |
+| **BLOCK** | Hard block with the configured response |
 
-Rate limiting is a token bucket, not a fixed window: 8 tokens per second with a burst capacity of 24, with route-aware multipliers that give static assets more headroom and sensitive endpoints less. A fixed window lets an attacker send a full window's worth at the boundary and again immediately after; a bucket does not.
+Rate limiting is a token bucket, not a fixed window, with route-aware multipliers that give static assets more headroom and sensitive endpoints less. A fixed window lets an attacker send a full window's worth at the boundary and again immediately after; a bucket does not.
 
-## Read the arithmetic before you change anything
+## Read the evidence before you change anything
 
-A curl request with no `Accept-Language` and a generic `Accept` scores 20 + 15 = 35, which allows. Add a short User-Agent and it is 60 — a challenge. That is usually the whole explanation for "our monitoring broke."
+No single signal decides an outcome on its own, and a machine client missing several browser headers can reach a challenge on the combination alone. That is usually the whole explanation for "our monitoring broke."
 
-Before touching a threshold, take a real blocked request from the dashboard event stream and add up its signals. If the score is correct and the traffic is legitimate, the fix is an exclusion, not a lower threshold. If the score is wrong, the fix is the threshold.
+Before touching a threshold, take a real blocked request from the dashboard event stream and read the signals it recorded. If the score is correct and the traffic is legitimate, the fix is an exclusion, not a lower threshold. If the score is wrong, the fix is the threshold.
 
 ## Observe, then enforce
 
 Never start at BLOCK. The sequence:
 
 1. **Install and observe.** Default posture, a full day of real traffic — including whatever runs on a weekly cron, because that is the thing that will page you.
-2. **Read the ALLOW band.** Raise `UP_ALLOW_SAMPLE_RATE` from `0.01` while tuning so you can actually see allowed traffic. Anything legitimate scoring above 40 needs attention now, not after you raise enforcement.
+2. **Read the ALLOW band.** Allowed traffic is sampled rather than reported in full, so treat it as a proportion and not a count. Anything legitimate landing above the ALLOW band needs attention now, not after you raise enforcement.
 3. **Exclude the machines.** Health checks, inbound webhooks, server-to-server calls, uptime monitors. They score as bots because they are bots — yours.
 4. **Then raise enforcement.** One band at a time, with a day between.
 
@@ -101,7 +101,7 @@ Enable only the modes compatible with the rendered output, and test authenticate
 
 ## Propagation
 
-Policy changes saved in the dashboard reach agents on the next rule synchronization: a jittered 8–12 second interval. The health heartbeat is slower and is **not** proof that a revision landed. Check the reported policy revision, not the last check-in time.
+Policy changes saved in the dashboard reach agents on the next rule synchronization, which runs on a short jittered interval. The health heartbeat is slower and is **not** proof that a revision landed. Check the reported policy revision, not the last check-in time.
 
 ## Report back
 

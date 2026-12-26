@@ -108,7 +108,7 @@ for (const category of CATEGORIES) {
 
     if (data.description) {
       if (data.description.length < 60) {
-        fail(file, 'description is too short to route on — say when to use the skill');
+        fail(file, 'description is too short to route on. Say when to use the skill');
       }
       if (data.description.length > 1024) {
         fail(file, `description is ${data.description.length} chars; the discovery schema caps it at 1024`);
@@ -160,7 +160,7 @@ try {
   for (const [name, { category }] of skills) {
     const expected = `skills/${category}/${name}`;
     if (!listed.has(expected)) {
-      fail(manifestPath, `does not list "${expected}" — agents installing the plugin will not get it`);
+      fail(manifestPath, `does not list "${expected}", so agents installing the plugin will not get it`);
     }
   }
 } catch (error) {

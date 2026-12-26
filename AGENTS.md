@@ -23,14 +23,14 @@ skills/
 | `.agents/plugins/marketplace.json` | Codex marketplace registry entry |
 | `.well-known/agent-skills/index.json` | Agent Skills discovery v0.2.0, served from relintio.com |
 
-The `.well-known` index is generated, not hand-edited — `node scripts/build-index.mjs`. It carries a SHA-256 digest per skill, so it must be regenerated whenever a `SKILL.md` changes or `npx skills add relintio.com` will reject the entry.
+The `.well-known` index is generated, not hand-edited: `node scripts/build-index.mjs`. It carries a SHA-256 digest per skill, so it must be regenerated whenever a `SKILL.md` changes or `npx skills add relintio.com` will reject the entry.
 
 ## Contributing
 
 1. Each skill needs `SKILL.md` with YAML frontmatter carrying `name`, `description` and `license`.
 2. `name` must equal the directory name. The validator enforces this.
 3. Place it under the category that fits: `core/`, `runtimes/`, or `operations/`.
-4. Skill names use the `relintio-` prefix. The router is the one exception — it is just `relintio`.
+4. Skill names use the `relintio-` prefix. The router is the one exception. It is just `relintio`.
 5. Add it to `.claude-plugin/marketplace.json` under the matching plugin group, in the same commit.
 6. Regenerate the discovery index.
 7. Run `node scripts/validate.mjs`.

@@ -64,7 +64,7 @@ This is the single most common cause of "Relintio is blocking everyone."
 Take one blocked request from the dashboard event stream and add up its signals by hand — the table is in the `relintio-policy` skill.
 
 - **Score is right, traffic is legitimate** (a health check, a webhook, an uptime monitor): the fix is an exclusion in `UP_EXCEPT_PATHS`, narrow and explicit.
-- **Score is wrong** (a real browser scoring 60): something is stripping headers. A proxy removing `Accept-Language`, an aggressive CDN normalizing requests, an in-app webview with a truncated User-Agent. Fix the header path, not the threshold.
+- **Score is wrong** (a real browser landing in a challenge or block band): something is stripping headers. A proxy removing `Accept-Language`, an aggressive CDN normalizing requests, an in-app webview with a truncated User-Agent. Fix the header path, not the threshold.
 - **A crawler is being scored as spoofed**: SEO Safety is off, or the crawler is genuinely spoofed. Verify before you allow.
 
 Never fix a false positive by excluding login, registration, checkout, password reset, or payment routes.

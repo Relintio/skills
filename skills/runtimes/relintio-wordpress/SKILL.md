@@ -13,7 +13,7 @@ Distribution: Relintio-hosted plugin zip · [quickstart](https://relintio.com/do
 
 ## Read this first
 
-The plugin is **not on the WordPress.org directory** and is not installed with `composer require`. It is a license-bound package generated in the dashboard. Do not invent a slug, a repository URL, or a `wp plugin install relintio` command — none of them exist.
+The plugin is **not on the WordPress.org directory** and is not installed with `composer require`. It is a license-bound package generated in the dashboard. Do not invent a slug, a repository URL, or a `wp plugin install relintio` command. None of them exist.
 
 ## Install
 
@@ -47,7 +47,7 @@ Updates come from the private channel (`/wp/plugin/update-check`), not WordPress
 
 **Exclude `wp-cron.php`, the REST API routes your integrations call, and `admin-ajax.php` if a machine calls it.** These are the classic false positives on a WordPress install.
 
-**Object caching and page caching sit in front of PHP.** A fully cached page never reaches the agent. That is usually fine — cached pages carry no user data — but it means your traffic numbers will not match the CDN's.
+**Object caching and page caching sit in front of PHP.** A fully cached page never reaches the agent. That is usually fine (cached pages carry no user data), but it means your traffic numbers will not match the CDN's.
 
 **Do not also install a Node or PHP agent on the same site.** One agent per request path.
 
@@ -59,6 +59,6 @@ Updates come from the private channel (`/wp/plugin/update-check`), not WordPress
 npx relintio@latest verify --domain example.com
 ```
 
-`200` with a policy body means the license resolved and the deployment is bound. A `200` carrying `status: "expired"` is a failure wearing a success code — check the body, not just the status. Then open one safe public route so the agent checks in, and confirm the runtime and policy revision the dashboard reports match what you just installed.
+`200` with a policy body means the license resolved and the deployment is bound. A `200` carrying `status: "expired"` is a failure wearing a success code, so check the body, not just the status. Then open one safe public route so the agent checks in, and confirm the runtime and policy revision the dashboard reports match what you just installed.
 
 Full response table and the rest of the workflow: `relintio-setup`. Score bands and exclusions: `relintio-policy`. When something is wrong: `relintio-debug`.

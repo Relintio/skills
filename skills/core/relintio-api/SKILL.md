@@ -3,7 +3,7 @@ name: relintio-api
 description: Work directly against the Relintio Agent Contract v1 HTTP API — verify, log, batched telemetry, heartbeat, challenge init, geo lookup, cache purge. Use when building or maintaining a Relintio SDK, integrating from a runtime with no official SDK, scripting license checks in CI, or debugging raw request and response payloads.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   protocol: agent-contract-v1
   documentation: https://relintio.com/docs/api-reference
 ---
@@ -50,6 +50,7 @@ Synchronize policy, or get a browser decision.
   "license_key": "UP_LIVE_REDACTED",
   "domain": "example.com",
   "blocked_ips_version": 0,
+  "layers_version": 1,
   "intel_version": 0,
   "protocol_version": 1,
   "agent_kind": "node",
@@ -89,7 +90,7 @@ Successful policy responses carry `ETag`, `X-Policy-Revision`, and — after sig
 
 Envelope: `base64(IV[16] + AES-256-CBC ciphertext + HMAC-SHA256[32])`. Verify the HMAC before decrypting.
 
-**Typed rules** — .NET, Go, Java, Ruby, Rust, Zig:
+**Typed rules** — .NET, Go, Java, Ruby, Rust, Zig, and the edge guard behind Vercel and Supabase:
 
 ```json
 {
@@ -99,9 +100,80 @@ Envelope: `base64(IV[16] + AES-256-CBC ciphertext + HMAC-SHA256[32])`. Verify th
   "rules": [
     { "type": "path", "pattern": "/admin", "condition": "contains", "score": 100, "action": "block" }
   ],
+  "layers": {
+    "version": 1,
+    "geo_mode": "blacklist",
+    "geo_countries": ["RU"],
+    "vpn_enabled": true,
+    "proxy_domains": ["examplevpn.net"],
+    "seo_enabled": true,
+    "obsidian_active": true,
+    "obsidian_mode": "compat"
+  },
+  "layers_version": 1,
+  "ranges": {
+    "ranges_contract": 1,
+    "ranges_fetched_at": 1786608000,
+    "ranges_max_age": 2592000,
+    "ranges_miss_max_age": 172800,
+    "crawler_ranges": ["66.249.64.0/19"],
+    "provider_ranges": ["198.18.0.0/24"],
+    "crawler_spoofers": ["203.0.113.77/32"]
+  },
+  "ranges_version": 7,
   "rules_version": 4
 }
 ```
+
+`layers` carries geo fencing, the VPN and proxy shield, SEO Safety and the
+Obsidian output layer. It is sent **only** to an agent that echoed
+`layers_version` in its request, so an agent that predates the block receives a
+byte-identical payload without it. Send the version you implement; a version
+this deployment does not recognise is answered with neither key rather than
+with a block you would misread. `contracts/policy-layers-v1.json` is the
+definition, with vectors.
+
+The blocklist keys work the same way and are asked for with
+`blocked_ips_version`. Both handshakes exist because Go and Ruby refuse a
+policy body over a megabyte.
+
+`ranges` carries the published crawler and provider address ranges, which are
+how every runtime answers two questions that used to need reverse DNS: whether
+a client is really the crawler it claims to be, and whether a visitor is
+arriving from a VPN, a proxy or a datacentre. Ask for it with `ranges_version`,
+sending the content version you already hold, and an unchanged version is
+answered `null` so every sync after the first costs nothing. `ranges_contract`
+is the shape rather than the content: a number you do not implement means
+ignore the whole block.
+
+Freshness is asymmetric, and this is the part most easily got wrong. A **match**
+stays worth trusting for `ranges_max_age`, which is long, because it says an
+address sits inside a prefix an operator publishes and operators withdraw
+prefixes rarely. An **absence** stops counting as evidence after
+`ranges_miss_max_age`, which is short, because a prefix added yesterday is
+exactly what a fresh set has and a stale one lacks. A miss must never refuse
+anyone at any age. Past `ranges_max_age` the set is not read at all.
+
+Read the sets **before** you resolve anything, and only for a client that is
+actually claiming a crawler's name. Before, because the whole point is that a
+visitor a published set covers costs no DNS round trip at all rather than a
+shorter one; only for a claim, because a published range is evidence about a
+claim and reading it as a general allowlist turns an operator's shared range
+into a way past every layer below. Where you already hold a completed
+forward-confirmed reverse DNS answer for the address, that answer wins: it is
+live and per-address where a published list is a snapshot that can be a day old.
+Every runtime on the fleet, thin, compiled and typed alike, answers in that
+order.
+
+`crawler_spoofers` carries addresses whose crawler claim the platform's own
+forward-confirmed reverse DNS refuted. Read it after `crawler_ranges`, so an
+address the operator publishes stays the operator's, and treat a hit exactly as
+you would treat your own failed reverse DNS check. A runtime with no resolver
+may report an unsettled claim back on its next sync under `crawler_claims`, as
+`{ip, claim}` objects, and must do so only when the crawler set is fresh by
+`ranges_miss_max_age`. Never send a claim from the request path and never let a
+failed report affect a verdict. `contracts/policy-ranges-v1.json` is the
+definition.
 
 **Browser decision** — Shopify: an immediate `allow`, `challenge`, or `block` instead of a ruleset.
 
@@ -199,4 +271,4 @@ These are requirements, not suggestions. An agent that violates them can take an
 
 ## Health
 
-`GET /health` — no auth, no throttle. Reports database and cache latency, queue readiness, and Stripe configuration. `200` for `ok` and `degraded`, `503` for `critical`. This is the platform's own health, not your license's.
+`GET /health` reports overall platform health: `200` for `ok` and `degraded`, `503` for `critical`. This is the platform's own health, not your license's.

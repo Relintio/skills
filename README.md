@@ -19,7 +19,7 @@
 
 Relintio evaluates security policy **inside the application runtime**. An in-process agent scores every request against a policy it synchronizes from the control plane, and enforces the decision before your own handlers run. No proxy, no DNS change.
 
-These skills teach an agent to install that correctly — registered early enough to matter, with the license key out of source control, failing open, and verified against the control plane before anyone calls it done.
+These skills teach an agent to install that correctly: registered early enough to matter, with the license key out of source control, failing open, and verified against the control plane before anyone calls it done.
 
 Skills follow the [Agent Skills](https://agentskills.io) format.
 
@@ -57,7 +57,7 @@ git clone https://github.com/Relintio/skills ~/.claude/skills/relintio
 
 | Skill | Purpose | When to Use |
 | --- | --- | --- |
-| `relintio` | **Router** — routes to the right skill | Always start here |
+| `relintio` | **Router**, routes to the right skill | Always start here |
 | `relintio-setup` | Install into any runtime | New projects, first install |
 | `relintio-cli` | `npx relintio@latest init`, `verify`, `doctor` | Command-line install, CI gates |
 | `relintio-api` | Agent Contract v1 HTTP API | Building an SDK, reading raw payloads |
@@ -100,7 +100,7 @@ never be given a licence key.
 | Skill | Runtime | Registration point |
 | --- | --- | --- |
 | `relintio-express` | Express | One `app.use()`, before the body parser |
-| `relintio-nuxt` | Nuxt 3 / 4 | Module — Nitro middleware and client plugin |
+| `relintio-nuxt` | Nuxt 3 / 4 | Module: Nitro middleware and client plugin |
 
 **Platform integrations**
 
@@ -159,7 +159,7 @@ Every skill here enforces the same rules, because each one is a way an install e
 
 - The license key never reaches source control, a log, or a prompt.
 - The agent registers **before** your routes. A middleware added after the router protects nothing, and the diff looks identical either way.
-- Failure is always open — a control-plane outage must never take the site down.
+- Failure is always open. A control-plane outage must never take the site down.
 - Health checks and webhooks are excluded explicitly, never by lowering protection globally.
 - Login, registration, checkout and password reset are never carved out to silence a false positive.
 - Observe for a day before enforcing.

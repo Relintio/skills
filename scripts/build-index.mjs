@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generate .well-known/agent-skills/index.json — the Agent Skills discovery
+ * Generate .well-known/agent-skills/index.json, the Agent Skills discovery
  * document, schema 0.2.0.
  *
  * Serve it from https://relintio.com/.well-known/agent-skills/index.json and
@@ -33,7 +33,7 @@ const RAW_BASE =
   process.env.RELINTIO_SKILLS_RAW_BASE ??
   'https://raw.githubusercontent.com/Relintio/skills/main';
 
-/** Minimal frontmatter reader — the flat fields the discovery schema needs. */
+/** Minimal frontmatter reader for the flat fields the discovery schema needs. */
 function frontmatter(raw) {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
   if (!match) return null;
@@ -77,7 +77,7 @@ for (const file of [...walk(skillsDir)].sort()) {
   const data = frontmatter(raw);
 
   if (!data?.name || !data?.description) {
-    console.error(`skipping ${path.relative(root, file)} — missing name or description`);
+    console.error(`skipping ${path.relative(root, file)}: missing name or description`);
     process.exitCode = 1;
     continue;
   }
@@ -105,7 +105,7 @@ for (const file of [...walk(skillsDir)].sort()) {
 }
 
 if (process.exitCode) {
-  console.error('\nIndex not written — fix the errors above.');
+  console.error('\nIndex not written. Fix the errors above.');
   process.exit(1);
 }
 
@@ -142,7 +142,7 @@ if (process.argv.includes('--check')) {
 
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 fs.writeFileSync(outFile, rendered, 'utf8');
-console.log(`✓ wrote ${path.relative(root, outFile)} — ${skills.length} skills`);
+console.log(`✓ wrote ${path.relative(root, outFile)}: ${skills.length} skills`);
 
 // Inside the monorepo, also drop it where the Laravel app serves machine
 // documents from, so https://relintio.com/.well-known/agent-skills/index.json

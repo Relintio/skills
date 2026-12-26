@@ -19,19 +19,19 @@ Maven:
 <dependency>
   <groupId>com.relintio</groupId>
   <artifactId>relintio-agent</artifactId>
-  <version>0.1.6</version>
+  <version>0.4.0</version>
 </dependency>
 ```
 
 Gradle:
 
 ```groovy
-implementation 'com.relintio:relintio-agent:0.1.6'
+implementation 'com.relintio:relintio-agent:0.4.0'
 ```
 
 Confirm the current version against Maven Central rather than copying this one forward.
 
-## Register — Spring Boot
+## Register with Spring Boot
 
 ```java
 @Bean
@@ -43,9 +43,9 @@ public FilterRegistrationBean<RelintioFilter> relintio() {
 }
 ```
 
-`HIGHEST_PRECEDENCE` is deliberate — the filter must run before Spring Security, not after it.
+`HIGHEST_PRECEDENCE` is deliberate: the filter must run before Spring Security, not after it.
 
-## Register — Jakarta servlet
+## Register with a Jakarta servlet
 
 ```xml
 <filter>
@@ -66,7 +66,7 @@ Declare it first in `web.xml`; servlet filters run in declaration order.
 
 **`jakarta.servlet` and `javax.servlet` are not interchangeable.** Match the artifact to the container: Tomcat 10+ / Spring Boot 3 use `jakarta`.
 
-**Configuration comes from the environment, not `application.properties`** — keep `UP_LICENSE_KEY` out of any file that ships in the jar.
+**Configuration comes from the environment, not `application.properties`.** Keep `UP_LICENSE_KEY` out of any file that ships in the jar.
 
 **Check for an existing install:** `grep -n relintio pom.xml build.gradle build.gradle.kts 2>/dev/null`.
 
@@ -76,6 +76,6 @@ Declare it first in `web.xml`; servlet filters run in declaration order.
 npx relintio@latest verify --domain example.com
 ```
 
-`200` with a policy body means the license resolved and the deployment is bound. A `200` carrying `status: "expired"` is a failure wearing a success code — check the body, not just the status. Then open one safe public route so the agent checks in, and confirm the runtime and policy revision the dashboard reports match what you just installed.
+`200` with a policy body means the license resolved and the deployment is bound. A `200` carrying `status: "expired"` is a failure wearing a success code. Check the body, not just the status. Then open one safe public route so the agent checks in, and confirm the runtime and policy revision the dashboard reports match what you just installed.
 
 Full response table and the rest of the workflow: `relintio-setup`. Score bands and exclusions: `relintio-policy`. When something is wrong: `relintio-debug`.

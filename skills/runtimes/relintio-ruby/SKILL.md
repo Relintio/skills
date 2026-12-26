@@ -17,7 +17,7 @@ Gem: `relintio-agent` · Ruby 3.0+ · [quickstart](https://relintio.com/docs/qui
 bundle add relintio-agent
 ```
 
-## Register — Rack
+## Register with Rack
 
 `config.ru`, above everything else:
 
@@ -31,7 +31,7 @@ use Relintio::Middleware,
 run App
 ```
 
-## Register — Rails
+## Register in Rails
 
 In `config/application.rb`:
 
@@ -41,7 +41,7 @@ config.middleware.insert_before 0, Relintio::Middleware,
   api_url:     ENV.fetch("UP_API_URL")
 ```
 
-`insert_before 0` puts it at the very top of the stack — ahead of `ActionDispatch::HostAuthorization` and the rest. That is the point.
+`insert_before 0` puts it at the very top of the stack, ahead of `ActionDispatch::HostAuthorization` and the rest. That is the point.
 
 ## Gotchas
 
@@ -61,6 +61,6 @@ config.middleware.insert_before 0, Relintio::Middleware,
 npx relintio@latest verify --domain example.com
 ```
 
-`200` with a policy body means the license resolved and the deployment is bound. A `200` carrying `status: "expired"` is a failure wearing a success code — check the body, not just the status. Then open one safe public route so the agent checks in, and confirm the runtime and policy revision the dashboard reports match what you just installed.
+`200` with a policy body means the license resolved and the deployment is bound. A `200` carrying `status: "expired"` is a failure wearing a success code: check the body, not just the status. Then open one safe public route so the agent checks in, and confirm the runtime and policy revision the dashboard reports match what you just installed.
 
 Full response table and the rest of the workflow: `relintio-setup`. Score bands and exclusions: `relintio-policy`. When something is wrong: `relintio-debug`.

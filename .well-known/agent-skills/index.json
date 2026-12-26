@@ -6,189 +6,189 @@
       "description": "Work directly against the Relintio Agent Contract v1 HTTP API — verify, log, batched telemetry, heartbeat, challenge init, geo lookup, cache purge. Use when building or maintaining a Relintio SDK, integrating from a runtime with no official SDK, scripting license checks in CI, or debugging raw request and response payloads.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/core/relintio-api/SKILL.md",
-      "digest": "sha256:d9066c03ee7e4ea38b097c78902deabb5a04c6ce785e66f6e700641cdd1e25e9"
+      "digest": "sha256:6d98fca94e1dfbd854ba9acc9243ac8a30de8b35fb467bf5250675f054d85e72"
     },
     {
       "name": "relintio-cli",
-      "description": "Operate the Relintio CLI — npx relintio@latest init, verify and doctor. Use when installing Relintio from the command line, scripting a license check in CI or a deploy pipeline, diagnosing a project without changing files, or interpreting the CLI's exit codes and flags. Covers runtime detection, package-manager selection, .env handling, automatic Express wiring, and the dry-run.",
+      "description": "Operate the Relintio CLI commands npx relintio@latest init, verify and doctor. Use when installing Relintio from the command line, scripting a license check in CI or a deploy pipeline, diagnosing a project without changing files, or interpreting the CLI's exit codes and flags. Covers runtime detection, package-manager selection, .env handling, automatic Express wiring, and the dry-run.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/core/relintio-cli/SKILL.md",
-      "digest": "sha256:b75fc2118b3c080a2ad66fa1850a5a1dc81a63085f71d555ee451f2f706adff9"
+      "digest": "sha256:16b49e390ffadb3bfd4fd1c64ae42eaceffadecab7d1d8f3fd2202cf5e0fc03d"
     },
     {
       "name": "relintio-setup",
       "description": "Install, configure, and verify Relintio application protection in a codebase. Use when a project needs the Relintio agent added, when middleware ordering or registration point matters, when wiring UP_LICENSE_KEY and UP_API_URL, when a deployment must be verified against the control plane, or when a Relintio install exists but was never confirmed working. Covers Node.js, React, Vue, Svelte, Angular, Expo, Python, PHP, Laravel, WordPress, Shopify, Go, Ruby, Rust, Java, C#/.NET, Zig, Express, Nuxt, Vercel, Supabase and Firebase.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/core/relintio-setup/SKILL.md",
-      "digest": "sha256:76a6fa3f3eb90a799b0db1dabe43a213107ce7a08289205de5d8ae520a621d35"
+      "digest": "sha256:3b997a713b71ffc6f37139eb337d5beba6c2220d79597e28e260eab53cca1d1e"
     },
     {
       "name": "relintio",
       "description": "Relintio router. Use when the user mentions Relintio, or asks about adding a WAF, bot mitigation, bot detection, application protection, rate limiting, or a security agent to their app; installing or registering the Relintio agent in Node, React, Vue, Svelte, Angular, Expo, Python, PHP, Laravel, WordPress, Shopify, Go, Ruby, Rust, Java, C#/.NET, Zig, Express, Nuxt, Vercel, Supabase or Firebase; the relintio CLI; UP_LICENSE_KEY or UP_API_URL; risk scores, response tiers, challenges, blocked or challenged traffic, false positives, SEO safety, path exclusions for health checks and webhooks; license verification, deployment check-in, policy revisions; or the Agent Contract v1 API. Routes to the right skill for the task.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/core/relintio/SKILL.md",
-      "digest": "sha256:74cc96f8655d29be5e9348fff9b3179e50466eb366901ae6496a0f94c42241e7"
+      "digest": "sha256:71353cb0c2990e0e2fc9ea156c861af5cb7711af1f765d41a1278bbe955e567c"
     },
     {
       "name": "relintio-debug",
       "description": "Diagnose a Relintio installation that is not behaving — legitimate users blocked or challenged, the agent not appearing in the dashboard, policy changes not taking effect, verification failing, everyone behind a proxy sharing one IP, or protection silently doing nothing. Use when Relintio is already installed and something is wrong.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/operations/relintio-debug/SKILL.md",
-      "digest": "sha256:0c4d0d3688cb7e1835f4602c7a353fe8ceeddd6462f94a0582cfc2b92306e95d"
+      "digest": "sha256:76ae07ef051a456a7dfbf9eb50f03ce25f4a4cc57db4e6149cefc4f44172f1b7"
     },
     {
       "name": "relintio-policy",
-      "description": "Tune Relintio protection policy — risk score thresholds, response tiers, rate limits, path scoping, SEO safety, and the observe-then-enforce rollout. Use when legitimate traffic is being blocked or challenged, when bots are getting through, when choosing a starting preset, when excluding health checks or webhooks, or when deciding how aggressive to make enforcement.",
+      "description": "Tune Relintio protection policy: risk score thresholds, response tiers, rate limits, path scoping, SEO safety, and the observe-then-enforce rollout. Use when legitimate traffic is being blocked or challenged, when bots are getting through, when choosing a starting preset, when excluding health checks or webhooks, or when deciding how aggressive to make enforcement.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/operations/relintio-policy/SKILL.md",
-      "digest": "sha256:80091932a966d6b6e82ec393b1d6d3a2f8f84cc155a99063e0c9faf51bc47892"
+      "digest": "sha256:7506c0b810c71635b6488b188f2ead87338755e2cee6d8adf2f6db7c71d4cf35"
     },
     {
       "name": "relintio-angular",
       "description": "Add the Relintio agent to an Angular 16+ application. Use for provideRelintio, the functional HttpClient interceptor, the challenge component, and the publishable key versus the licence key.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-angular/SKILL.md",
-      "digest": "sha256:9b3d3f8374a09b834c685a67765347194a50d0e4ce68ee254f8bfd3d59ada804"
+      "digest": "sha256:ff02f2183b487022c079be4a27cfc6310269b58c8c926fababa4573377571a22"
     },
     {
       "name": "relintio-dotnet",
       "description": "Install and register the Relintio agent in an ASP.NET Core application. Use for UseRelintio placement relative to UseRouting and authentication, minimal APIs, configuration from User Secrets or environment, and the Relintio.Agent NuGet package.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-dotnet/SKILL.md",
-      "digest": "sha256:a1b570f5e9a1c926b03c5d61e13759aac1ba41ba027959c1b2bd2de4466ab82b"
+      "digest": "sha256:3b5beb434bec17efa0a982edeaf19fe1b024236f0532f05fb8acfab9344272ac"
     },
     {
       "name": "relintio-expo",
       "description": "Add the Relintio agent to an Expo or React Native app. Use for the native client, the required domain option, the challenge WebView, why the device signals are smaller on native, and why an app binary may only carry a publishable key.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-expo/SKILL.md",
-      "digest": "sha256:bb632c8be1df93b863f1d2d4c37a8bdd0826eae26220ea70b425b94ef4bf90b7"
+      "digest": "sha256:3a1be0a3de5bd4d844545721bb37562f865ed2dc9fa44db4fad33f985e1b7efa"
     },
     {
       "name": "relintio-express",
       "description": "Add the Relintio agent to an Express application. Use for middleware placement before the body parser, path scoping, the onError reporter, and why the boundary fails open rather than answering 500.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-express/SKILL.md",
-      "digest": "sha256:b165b6cb75e8ca7ed28d83a5e126cf03e98d8d2ef9e3745ad73092e7891eb49c"
+      "digest": "sha256:5e8f2aa45e5c0417433ad912f7f55d1c8730fba426f1cada038227e7f1c5bbf1"
     },
     {
       "name": "relintio-firebase",
       "description": "Add Relintio to Firebase Cloud Functions. Use for wrapping an onRequest handler, declaring the secret, sharing one agent across exports, and why this uses the Node engine rather than the edge one.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-firebase/SKILL.md",
-      "digest": "sha256:c9fcdfb09922f5c8eb3148126405852ae7e8e2fbc849f27c93280a0f48f15f22"
+      "digest": "sha256:76ecb3359e2af2b867ba034fc7543b79d4ba1c043b572cceb43fa36d83952256"
     },
     {
       "name": "relintio-go",
       "description": "Install and register the Relintio agent in a Go application. Use for Gin middleware, net/http handler wrapping, Chi/Echo/Fiber chains, registration ordering, background sync goroutine shutdown, and typed rule handling. Covers the relintio-golang-agent module.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-go/SKILL.md",
-      "digest": "sha256:251598ff5df922da914568ab72f09210bd64440a8cd68ca19cc425d928d4f7d3"
+      "digest": "sha256:a6043a68c713af05e5b7841f27308fa384a482c56a4332c424b0b621fd4aa5f3"
     },
     {
       "name": "relintio-java",
       "description": "Install and register the Relintio agent in a Java application. Use for Spring Boot filter registration and precedence ahead of Spring Security, Jakarta servlet filter declaration order, jakarta versus javax namespaces, and the com.relintio:relintio-agent artifact.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-java/SKILL.md",
-      "digest": "sha256:a7890f668301fbfa9afa1f5889c4be761ec88b4a61dc73ea9d0d19cebf042999"
+      "digest": "sha256:12769c554ba1471b5d074bc58999b593bf3c394e3e61132d627bf8ac230b51a8"
     },
     {
       "name": "relintio-node",
       "description": "Install and register the Relintio agent in a Node.js application. Use for Express middleware ordering, the zero-code NODE_OPTIONS preload, Fastify/Koa/Hapi/raw http servers, Next.js API routes, serverless caveats, and the @relintio/agent package options. Covers npm, pnpm, yarn and bun.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-node/SKILL.md",
-      "digest": "sha256:1924816f4ee82d0f63997bb1dacd882d95f752a53fe2d00f56d7d4f8112e7834"
+      "digest": "sha256:28bda640181202e5a3d7e9d55715ccc42f1b8b37e1ea667ff9670f38706055ed"
     },
     {
       "name": "relintio-nuxt",
-      "description": "Add the Relintio module to a Nuxt 3 or 4 application. Use for the two-key model — a licence key on Nitro and a publishable key in the browser — the challenge overlay, and why runtimeConfig makes swapping them a published credential.",
+      "description": "Add the Relintio module to a Nuxt 3 or 4 application. Use for the two-key model (a licence key on Nitro and a publishable key in the browser), the challenge overlay, and why runtimeConfig makes swapping them a published credential.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-nuxt/SKILL.md",
-      "digest": "sha256:e397f5b6e7aedd1ee7f01794a41505285fbe4cadcac2f9b74f0a003b33b2d199"
+      "digest": "sha256:6b9fe55dba147f78a42d4679610154dd298852ab96033656cac4027be598a999"
     },
     {
       "name": "relintio-php",
       "description": "Install and register the Relintio agent in a PHP or Laravel application. Use for front-controller placement, auto_prepend_file, Laravel global middleware ordering, config caching and env() pitfalls, OPcache reloads, and webhook path exclusions. Covers the relintio-agent/agent Composer package.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-php/SKILL.md",
-      "digest": "sha256:dbafbe05b9dc4590cb4f4f2c99e0e44e2da5cc95c67556353566240168ab0e4b"
+      "digest": "sha256:a027af11a498e237a6441800ede283af6b366ebd750752c45331bf9ed5f117d0"
     },
     {
       "name": "relintio-python",
       "description": "Install and register the Relintio agent in a Python application. Use for FastAPI and Starlette ASGI wrapping, Django middleware ordering, the sitecustomize zero-code hook, Gunicorn and Uvicorn worker pitfalls, and the relintio-agent package. Covers pip, poetry and uv.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-python/SKILL.md",
-      "digest": "sha256:1a65e2400a880c66ba61f66119d7bf12c2c04555c6a51992c7ee2be7d94c9c6d"
+      "digest": "sha256:99ec1f4add11b3b2a9fc4db9331a853b0ec1769a7bb46bbeb97350b780ec7426"
     },
     {
       "name": "relintio-react",
       "description": "Add the Relintio agent to a React or Next.js frontend. Use for RelintioProvider placement, the fetch interceptor and challenge overlay, why a browser agent reacts to enforcement rather than performing it, and the publishable key versus the licence key.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-react/SKILL.md",
-      "digest": "sha256:93556922cf0aeb43828ad5bf2d768982e2b0313c4578e03efeb1ac1a88a7a183"
+      "digest": "sha256:52294013389dfdd3e3df8e4e278188abcd8e9285037d79adc14165cfd70d9a57"
     },
     {
       "name": "relintio-ruby",
       "description": "Install and register the Relintio agent in a Ruby application. Use for Rack middleware in config.ru, Rails middleware insertion order, Puma forking and worker boot, Sinatra pitfalls, and the relintio-agent gem.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-ruby/SKILL.md",
-      "digest": "sha256:c49f84a3c514f694d439a4f48326c4f215950dc1bcd2b9800dd2d191b5c0d3cd"
+      "digest": "sha256:b3d951daf54531289cfe309433459cb69717d02de30d91e5c97e4ac6131713e7"
     },
     {
       "name": "relintio-rust",
       "description": "Install and register the Relintio agent in a Rust application. Use for Axum tower layers, Actix-web wrap ordering, the outermost-last layer inversion, Tokio runtime requirements, and the relintio-agent crate.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-rust/SKILL.md",
-      "digest": "sha256:ff994e5aa9fe0a125a4383c25cb5371abf2ef4d1092d91734ea2dbd059278482"
+      "digest": "sha256:e63f956ae773519a6c3d67438a4fdc433b373858ce0c4f4fc2b602d7560d418d"
     },
     {
       "name": "relintio-shopify",
       "description": "Connect a Shopify store to Relintio. Use for the dashboard OAuth connection and storefront ScriptTag, why there is nothing to install from the command line, the checkout boundary, and theme changes that strip the ScriptTag.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-shopify/SKILL.md",
-      "digest": "sha256:313df6aae36ac5152c23415a86ba5775385d390b9265eff49d1e94f1ef663b94"
+      "digest": "sha256:a87c0dd0b8ab0165ee9f2755dcb621b70c3f3a5312a61a4ccf88ec1174038d9a"
     },
     {
       "name": "relintio-supabase",
       "description": "Add Relintio to a Supabase Edge Function. Use for the jsr: import, wrapping the Deno handler, setting the licence key as a Supabase secret, and identifying the visitor behind the Supabase proxy.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-supabase/SKILL.md",
-      "digest": "sha256:944595f8cf1734421c5940f478a64e47bb311a3f17418b25e88b1b622251685b"
+      "digest": "sha256:6c8afa7477f0e74b0038dcf7e4bcdf171a01fff5f3d1995aca68d22baf62758e"
     },
     {
       "name": "relintio-svelte",
       "description": "Add the Relintio agent to a Svelte or SvelteKit frontend. Use for the client factory in the root layout, the challenge action, SSR safety, teardown on navigation, and the publishable key versus the licence key.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-svelte/SKILL.md",
-      "digest": "sha256:482de55695d3d816ea904aeb8b283c5b81f54e9572069cff40c92568ec3ff502"
+      "digest": "sha256:fe6d320e8d715cab66d2766d02c40ed9d1e6f2f61f9236dd55ab5c179c19dea2"
     },
     {
       "name": "relintio-vercel",
       "description": "Add Relintio to a Vercel project as edge middleware. Use for middleware.js placement, the matcher, composing with existing middleware, environment variables, and what per-isolate caching means for rules and rate limits.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-vercel/SKILL.md",
-      "digest": "sha256:68f784af39a9b6f950be8213ad584c2add9e7e88851304499b725685a8e34f8b"
+      "digest": "sha256:d36fcecbf7387c966dfb5e86ff55c6ddfac4c6808d9e9c67cc0a350b2067b319"
     },
     {
       "name": "relintio-vue",
       "description": "Add the Relintio agent to a Vue 3 or Vite frontend. Use for plugin registration, the challenge overlay composable, Content Security Policy, and the publishable key versus the licence key.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-vue/SKILL.md",
-      "digest": "sha256:dc7a2381ee6d68ac7564ab2fc3885e37228909e7609725e4e2223c94faad5243"
+      "digest": "sha256:422012574a60216f8164f24d04e15414282a7772117601a762a76f3ab0bcafd4"
     },
     {
       "name": "relintio-wordpress",
       "description": "Install the Relintio plugin on a WordPress site. Use for the license-bound plugin zip from the dashboard, wp-config.php constant placement, mu-plugins loading order, the private update channel, and the wp-cron, REST and admin-ajax exclusions that cause false positives.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-wordpress/SKILL.md",
-      "digest": "sha256:47b7e3a3e0bb020038d76a82491e1e3ff04bd02025fa7d60204225ac9ffd7f3f"
+      "digest": "sha256:0dec2b5632dcb59f31e3eb4a836e52644e933f077055210ef0b5d0e8af305c52"
     },
     {
       "name": "relintio-zig",
       "description": "Install and register the Relintio agent in a Zig application. Use for zig fetch and build.zig wiring, the assess-then-dispatch decision switch, fail-open default branches, allocator ownership, and typed rule handling.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/runtimes/relintio-zig/SKILL.md",
-      "digest": "sha256:814515ce9cf8e4a27110042ee80be83c38af2797bb6f79589539942a22d2d13e"
+      "digest": "sha256:cb86e8b65f1af71b0d9623460f322a40a9115132edae66cffa0a8f0e573f0367"
     }
   ]
 }

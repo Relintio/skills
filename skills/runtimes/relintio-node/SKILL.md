@@ -71,11 +71,9 @@ Every environment variable has a constructor equivalent. Prefer the environment;
 | `licenseKey` | string | required |
 | `apiUrl` | string | required |
 | `syncIntervalSeconds` | number | `10` |
-| `allowSampleRate` | number | `0.01` |
 | `onlyPaths` | string[] | — |
 | `exceptPaths` | string[] | — |
 | `onlyRegex` | string | — |
-| `rateLimitPerMinute` | number | `120` (`0` disables) |
 | `enforceTlsMinVersion` | boolean | `true` |
 
 ## Gotchas
