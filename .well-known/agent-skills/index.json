@@ -27,7 +27,7 @@
       "description": "Relintio router. Use when the user mentions Relintio, or asks about adding a WAF, bot mitigation, bot detection, application protection, rate limiting, or a security agent to their app; installing or registering the Relintio agent in Node, React, Vue, Svelte, Angular, Expo, Python, PHP, Laravel, WordPress, Shopify, Go, Ruby, Rust, Java, C#/.NET, Zig, Express, Nuxt, Vercel, Supabase or Firebase; the relintio CLI; UP_LICENSE_KEY or UP_API_URL; risk scores, response tiers, challenges, blocked or challenged traffic, false positives, SEO safety, path exclusions for health checks and webhooks; license verification, deployment check-in, policy revisions; or the Agent Contract v1 API. Routes to the right skill for the task.",
       "type": "skill-md",
       "url": "https://raw.githubusercontent.com/Relintio/skills/main/skills/core/relintio/SKILL.md",
-      "digest": "sha256:71353cb0c2990e0e2fc9ea156c861af5cb7711af1f765d41a1278bbe955e567c"
+      "digest": "sha256:dce79c9b42071dc60facea6bda5932d5ab7621cdd16c5331457bc08b84eacb65"
     },
     {
       "name": "relintio-debug",

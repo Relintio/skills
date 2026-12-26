@@ -34,24 +34,33 @@ Agent Contract v1: verify, batched telemetry, log, heartbeat, challenge init, ge
 
 ## Runtime detection
 
-Match the first row that applies. Order matters: a WordPress install also has a `composer.json`, and a Shopify app also has a `package.json`.
+Match the first row that applies. Order matters: a Nuxt project also has `vue` and a `package.json`, a WordPress install also has `composer.json`, and a Shopify app also has `package.json`.
 
 | Signal in the project root | Skill |
 | --- | --- |
+| `vercel.json` or `.vercel/` | `relintio-vercel` |
+| `supabase/config.toml` | `relintio-supabase` |
+| `firebase.json` | `relintio-firebase` |
 | `wp-config.php` | `relintio-wordpress` |
-| `shopify.app.toml` | `relintio-shopify` |
+| `layout/theme.liquid`, `shopify.app.toml` | `relintio-shopify` |
+| `package.json` with `nuxt` | `relintio-nuxt` |
+| `package.json` with `svelte` or `@sveltejs/kit` | `relintio-svelte` |
+| `angular.json` | `relintio-angular` |
+| `app.json` with `expo` | `relintio-expo` |
+| `package.json` with `vue` | `relintio-vue` |
+| `package.json` with `express` | `relintio-express` |
 | `package.json` with `react` or `next` | `relintio-react` |
 | `package.json` | `relintio-node` |
 | `pyproject.toml`, `requirements.txt`, `manage.py` | `relintio-python` |
 | `composer.json`, `artisan` | `relintio-php` |
 | `go.mod` | `relintio-go` |
-| `Gemfile`, `config.ru` | `relintio-ruby` |
 | `Cargo.toml` | `relintio-rust` |
-| `pom.xml`, `build.gradle` | `relintio-java` |
 | `*.csproj`, `*.sln` | `relintio-dotnet` |
+| `pom.xml`, `build.gradle` | `relintio-java` |
+| `Gemfile`, `config.ru` | `relintio-ruby` |
 | `build.zig` | `relintio-zig` |
 
-If a repository holds both a frontend and a backend, protect the **server** first. React and Shopify are client-side companions: they report signals, they do not enforce policy. Never present either as a replacement for server-side protection when a protected backend exists.
+If a repository holds both a frontend and a backend, protect the **server** first. React, Vue, Svelte, Angular, Expo, and Shopify are client-side companions: they report signals, they do not enforce policy. Never present any of them as a replacement for server-side protection when a protected backend exists.
 
 ## The rules that hold everywhere
 
