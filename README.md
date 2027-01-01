@@ -64,8 +64,6 @@ git clone https://github.com/Relintio/skills ~/.claude/skills/relintio
 
 ### Runtimes
 
-| Skill | Runtime | Registration point |
-| --- | --- | --- |
 Grouped by where the agent runs, because that decides which credential it
 holds. The frontend skills take a **publishable key** (`pk_live_…`) and must
 never be given a licence key.
@@ -190,7 +188,16 @@ skills/
 │   │   └── relintio-api/       # Agent Contract v1
 │   ├── runtimes/
 │   │   ├── relintio-node/
+│   │   ├── relintio-express/
+│   │   ├── relintio-nuxt/
 │   │   ├── relintio-react/
+│   │   ├── relintio-vue/
+│   │   ├── relintio-svelte/
+│   │   ├── relintio-angular/
+│   │   ├── relintio-expo/
+│   │   ├── relintio-vercel/
+│   │   ├── relintio-supabase/
+│   │   ├── relintio-firebase/
 │   │   ├── relintio-python/
 │   │   ├── relintio-php/
 │   │   ├── relintio-wordpress/
